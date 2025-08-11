@@ -1,0 +1,12 @@
+python-telegram-bot[ext]
+aiohttp
+matplotlib
+flask
+python-dotenv
+python-telegram-bot[ext]
+telegram
+aiohttp
+flask
+matplotlib
+python-dotenv
+python-telegram-bot[ext]
