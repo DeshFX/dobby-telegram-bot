@@ -1,4 +1,3 @@
-# main.py (Versi Final yang Sudah Dikoreksi untuk TypeError dan AttributeError)
 import logging
 import asyncio
 import threading
@@ -39,7 +38,6 @@ async def main():
         await application.bot.delete_webhook(drop_pending_updates=True)
         await application.initialize()
 
-        # PERBAIKAN #1: Menghapus argumen timeout dari start_polling
         logger.info("Memulai polling...")
         await application.updater.start_polling()
 
@@ -51,7 +49,6 @@ async def main():
     except (KeyboardInterrupt, SystemExit):
         logger.info("Shutdown signal received...")
     finally:
-        # PERBAIKAN #2: Menggunakan atribut _running yang benar
         if application.updater and application.updater._running:
             await application.updater.stop()
         if application._running:
