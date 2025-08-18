@@ -1,4 +1,3 @@
-# bot_logic.py (Versi Final Sebenarnya)
 import os
 import logging
 import asyncio
@@ -18,13 +17,11 @@ from telegram.constants import ParseMode
 
 logger = logging.getLogger(__name__)
 
-# Variabel Global
 CRYPTO_MAP = {}
-PRICE_CACHE = {}  # Cache untuk menyimpan harga
-PRICE_CACHE_DURATION_SECONDS = 60  # Harga di cache akan valid selama 60 detik
+PRICE_CACHE = {}
+PRICE_CACHE_DURATION_SECONDS = 60
 
 
-# --- FUNGSI-FUNGSI API ---
 async def fetch_coin_page(session: aiohttp.ClientSession,
                           page_num: int) -> list:
     url = f"https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page={page_num}"
@@ -191,7 +188,7 @@ async def handle_crypto_message(update: Update,
         return
 
     match = re.match(r'^(\d+\.?\d*)\s+([a-zA-Z\-]+)$',
-                     update.message.text.lower().strip())
+                         update.message.text.lower().strip())
     if not match:
         return
 
@@ -213,8 +210,8 @@ async def handle_crypto_message(update: Update,
     current_time = time.time()
 
     if crypto_id in PRICE_CACHE and (current_time -
-                                     PRICE_CACHE[crypto_id]['timestamp']
-                                     < PRICE_CACHE_DURATION_SECONDS):
+                                      PRICE_CACHE[crypto_id]['timestamp'] <
+                                      PRICE_CACHE_DURATION_SECONDS):
         price = PRICE_CACHE[crypto_id]['price']
         logger.info(f"Mengambil harga untuk {crypto_id} dari CACHE.")
     else:
@@ -286,14 +283,11 @@ async def chart_button_handler(update: Update,
             text=f"Sorry, couldn't get historical data to create a chart.")
 
 
-# --- INI ADALAH VERSI YANG BENAR DAN SEDERHANA ---
 def get_bot_application() -> Application:
-    """Membangun aplikasi bot TANPA pengaturan timeout yang salah."""
     TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
     if not TELEGRAM_BOT_TOKEN:
         raise ValueError("TELEGRAM_BOT_TOKEN is not set!")
 
-    # Kembali ke versi sederhana yang sudah terbukti berjalan
     application = Application.builder().token(TELEGRAM_BOT_TOKEN).build()
 
     application.add_handler(CommandHandler("start", start_command))
